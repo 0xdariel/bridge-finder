@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bridge-finder"
+version = "0.1.0"
+description = "Cross-chain bridge aggregator — find the cheapest, fastest & safest bridge for your cross-chain transfers"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "0xdariel" }]
+keywords = ["bridge", "cross-chain", "defi", "web3", "aggregator"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+bridge-finder = "bridge_finder.cli:cli"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
